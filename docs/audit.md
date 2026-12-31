@@ -69,3 +69,21 @@ The [sample flow](../tabs/flow.csv) starts with 2,322 unique IDs. The first race
 Historical files use the original year-specific eligibility and mode filters. The direction of the intelligence scale changes after 1992. All eight Table 1 counts and percentages reproduce. For 2008, integer differences preserve ties, the candidate thermometer models require both waves, and implicit attitude scores allow at most one missing trial per group of 24. Only 529 people provided a usable fair-jobs answer, partly because the survey routed the question by interest. Its association applies to that selected group. All reported regressions are bivariate. The study has no randomized mode assignment, instrumental variable, discontinuity, or untreated ANES time series.
 
 The reference materials are the [article](https://doi.org/10.1177/0049124119875959), the June 2019 author manuscript, its supplement, the [OSF scripts and workbook](https://osf.io/jdv7r/), and the [ANES releases](../data/README.md). The estimates here are independent R calculations. We did not execute Stata or alter the historical files.
+
+## How much does the online benchmark depend on the scale and timing?
+
+Gaurav Sood’s early NAES analysis used the three-wave panel weights as well as the two-wave weights. These new [paired comparisons](../tabs/naes_checks.csv) build on that choice. Positive numbers mean the share fell over time. All changes are percentage points.
+
+| Equal ratings | Hard work | Intelligence |
+|---|---:|---:|
+| Waves 4 minus 5, original scale (12,871) | −1.62 | −0.49 |
+| Same people, rounded to seven positions | −3.54 | −2.83 |
+| Effect of rounding, with 95% interval | −1.92 [−3.59, −0.25] | −2.35 [−4.05, −0.64] |
+| Waves 3 minus 4, three-wave respondents (2,613) | −2.58 | −5.19 |
+| Waves 4 minus 5, same three-wave respondents | +1.46 | +1.40 |
+
+Rounding the 0–100 answers to the nearest of seven evenly spaced positions turns some small gaps into ties. It makes the online increase in ties larger and leaves less of the ANES increase unexplained. It cannot tell us what people would have chosen on an actual seven-point scale.
+
+Even with online interviews throughout, changes in ties differed across intervals. The later minus earlier change was +4.04 points for work (95% interval −2.17 to 10.26) and +6.59 for intelligence (0.35 to 12.83). Wave 3 ran from April to August 2008, Wave 4 from August to Election Day and Wave 5 through January 2009. The windows differ in length and events. ANES has no matching earlier change to test whether the surveys tracked each other.
+
+Each interval uses the variation across people in their weighted, centered changes, allowing for repeated answers by the same person. We use normal 95% intervals without adjustment for the multiple exploratory comparisons. The three-wave results apply to a smaller group with different weights. Comparing them directly to the full panel mixes sample and timing differences.
