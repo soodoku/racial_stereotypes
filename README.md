@@ -28,6 +28,10 @@ Oral ratings predicted other survey answers more closely in [23 of 24 held-out c
 
 The R workflow rebuilds Tables 1–7 and A1–A3 from survey records. The [audit](docs/audit.md) documents discrepancies and additional checks. **[Table 7](tabs/table7.csv) reproduces all 12 percentages and the 12,871 complete cases.** Testing changes within respondents gives p < .001 for one of six comparisons. The article marks all six at that level.
 
+## Comparing two panels
+
+[Gaurav Sood’s earlier comparison](docs/panels.md) asks how much of the change also appeared in a panel that stayed online. Subtracting that change leaves 0.94 points for hard work and 2.39 for intelligence in the share rating White people higher. Both intervals include zero. The clearer difference is the rise in equal ratings, which was larger in ANES by 8.00 and 5.36 points.
+
 ## Reproduce
 
 With R, Git, curl and Make installed, run these commands from the repository root.

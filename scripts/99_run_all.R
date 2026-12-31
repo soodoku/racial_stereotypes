@@ -35,3 +35,13 @@ save_table(scores, "prediction")
 source("scripts/03_figure.R")
 save_table(bind(lapply(traits, sensitivity, x = x)), "sensitivity")
 source("scripts/04_note.R")
+
+source("R/comparison.R")
+area <- bind(lapply(c("higher", "equal", "lower"), function(item) {
+  rows <- bind(lapply(traits, area_shares, x = x, item = item))
+  rows$item <- item
+  rows
+}))
+comparison <- compare_panels(area, read.csv("tabs/table7.csv"))
+comparison$holm_p <- p.adjust(comparison$p, method = "holm")
+save_table(comparison, "panel_comparison")
