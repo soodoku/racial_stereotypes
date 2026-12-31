@@ -9,6 +9,7 @@ y <- outcomes(x)
 summary_tables <- bind(lapply(traits, descriptives, x = x))
 for (i in 2:4) save_table(summary_tables[summary_tables$table == i, ], paste0("table", i))
 save_table(bind(lapply(traits, area_shares, x = x)), "area_shares")
+source("scripts/10_net.R", local = new.env())
 models <- function(y, keys, area = FALSE) {
   result <- bind(lapply(traits, function(trait) {
     bind(lapply(keys, slopes, x = x, y = y, trait = trait, area = area))

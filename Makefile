@@ -18,7 +18,7 @@ ci-docker: inputs
 	docker run --rm -v "$(CURDIR):/source:ro" -w /project -v r_renv_cache:/root/.cache/R/renv \
 		-e RENV_CONFIG_REPOS_OVERRIDE=https://packagemanager.posit.co/cran/latest \
 		-e RENV_PATHS_LIBRARY=/project/library rocker/verse:4.6.0 bash -ec '\
-		mkdir -p library data/raw renv; cp -R /source/{.Rprofile,.renvignore,.lintr,DESCRIPTION,Makefile,R,scripts,docs,tests} .; \
+		mkdir -p library data/raw renv tabs; cp /source/tabs/table7.csv tabs/; cp -R /source/{.Rprofile,.renvignore,.lintr,DESCRIPTION,Makefile,R,scripts,docs,tests} .; \
 		cp /source/renv.lock .; cp /source/renv/{activate.R,settings.json} renv/; cp /source/data/raw/????.dta data/raw/; \
 		make restore check'
 
