@@ -13,3 +13,5 @@ jobs:
           use-public-rspm: true
       - uses: r-lib/actions/setup-renv@v2
       - run: make check
+      - run: sh scripts/gss.sh
+      - run: Rscript scripts/09_gss.R
