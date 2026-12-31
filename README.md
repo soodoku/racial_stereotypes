@@ -15,6 +15,8 @@ In the 2008 American National Election Studies (ANES), non-Hispanic White respon
 
 ![Weighted distributions of relative ratings in the two interviews](figs/ratings.png)
 
+[The 2022 and 2024 General Social Surveys](docs/gss.md) provide a separate test using randomized contact strategies. The two years give opposite estimates for equal hard-work ratings.
+
 ## What the replication finds
 
 | Share rating White people higher | Private, before | Oral, after | Private minus oral | 95% interval in points¹ |
