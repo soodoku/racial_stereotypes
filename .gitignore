@@ -1,0 +1,16 @@
+data/raw/*
+data/derived/*
+original/*
+ms/*.pdf
+.Rhistory
+.RData
+renv/library/
+renv/staging/
+.DS_Store
+!ms/main.pdf
+ms/*.aux
+ms/*.fdb_latexmk
+ms/*.fls
+ms/*.log
+ms/*.out
+ms/*.xdv

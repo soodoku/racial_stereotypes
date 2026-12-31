@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec,unicode-math,booktabs,microtype,graphicx,xcolor}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{fgcolor}{HTML}{333333}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\input{../tabs/counts.tex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+\makeatletter\let\inputrows\@@input\makeatother
+\begin{document}\color{fgcolor}
+{\sffamily\small REPLICATION NOTE \quad / \quad 2008 AMERICAN NATIONAL ELECTION STUDIES}\par
+{\Large\bfseries Interview mode and racial stereotypes}\par
+\href{https://doi.org/10.1177/0049124119875959}{Stark, van Maaren, Krosnick, and Sood (2022)}
+asked whether privacy changes how White respondents rate Black and White people. Each respondent answered privately on a computer before the election and orally afterward. This sequence leaves changes in attitudes, interview mode, and repeated questioning entangled.
+
+\begin{center}
+\includegraphics[width=.82\linewidth]{../figs/ratings.png}
+\end{center}
+\textbf{Who rated White people higher?} The first two columns after the sample size are weighted percentages. The difference is private minus oral, in percentage points. The 95\% intervals account for paired answers and clustering within sampling areas.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Trait & Pairs & Private & Oral & Difference & 95\% interval\\
+\midrule
+\inputrows ../tabs/comparison.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{How well do the answers predict other responses?} Oral ratings had lower average squared prediction error in \numwins{} of \numtotal{} comparisons when we held out entire sampling areas. Some differences were tiny. Neither measure directly observes honest beliefs.
+
+\textbf{How sensitive is the evidence?} The original formula gave \numindependent{} slope differences with $p<.05$. Accounting for repeated observations gave \numpaired{}. Adjusting those tests for \numtotal{} comparisons using Holm's method left \numadjusted{}. These counts use the paper's weights without area clustering.
+
+{\small The separate Annenberg online panel comparison in Table 7 awaits the wave files and weights.}
+\end{document}

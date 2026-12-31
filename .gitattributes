@@ -1,0 +1,3 @@
+renv/activate.R -diff
+renv.lock linguist-generated=true
+tabs/* linguist-generated=true

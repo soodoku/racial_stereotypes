@@ -1,0 +1,15 @@
+Package: stereotypes
+Type: Project
+Title: Interview Mode and Racial Stereotypes
+Version: 0.1.0
+Description: Replication and statistical checks for national election surveys.
+Encoding: UTF-8
+Imports:
+    haven,
+    tidyselect,
+    survey,
+    readxl,
+    ggplot2,
+    testthat,
+    lintr,
+    renv

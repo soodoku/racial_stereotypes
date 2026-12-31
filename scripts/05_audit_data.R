@@ -1,0 +1,6 @@
+source("R/data.R")
+source("R/analysis.R")
+dir.create("data/derived", showWarnings = FALSE)
+x <- panel()
+fields <- cbind(base_data(x), outcomes(x), ratings(x, "work")$gap, ratings(x, "intelligence")$gap)
+write.csv(fields, "data/derived/audit.csv", row.names = FALSE)
