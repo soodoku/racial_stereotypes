@@ -59,3 +59,23 @@ transitions <- bind(lapply(traits, function(key) {
   cells
 }))
 write.csv(transitions, "tabs/transitions.csv", row.names = FALSE)
+
+# A difference of two seven-point ratings ranges from -6 to +6.
+sizes <- bind(lapply(traits, function(key) {
+  z <- ratings(x, key)
+  ok <- complete.cases(z$gap)
+  wt <- x$v080102a[ok]
+  avg <- function(v) weighted.mean(v[ok], wt)
+  oral <- z$gap[, 2]
+  private <- z$gap[, 1]
+  spread <- sqrt(avg((oral - avg(oral))^2))
+  row <- subset(results, trait == key & measure == "anes_mean_gap")
+  data.frame(
+    trait = key, oral = avg(oral), private = avg(private), change = row$difference,
+    white_change = avg(z$white[, 1] - z$white[, 2]), black_change = avg(z$black[, 1] - z$black[, 2]),
+    normalized = row$difference / 12, lower = row$lower / 12, upper = row$upper / 12,
+    oral_sd = spread, change_in_oral_sd = row$difference / spread,
+    private_equal = 100 * avg(private == 0), white_among_unequal = 100 * avg(private > 0) / avg(private != 0)
+  )
+}))
+write.csv(sizes, "tabs/gap_size.csv", row.names = FALSE)

@@ -24,6 +24,10 @@ In the 2008 American National Election Studies (ANES), non-Hispanic White respon
 
 ¹ [Sampling-area sensitivity analysis](tabs/area_shares.csv). The [original weight-only calculation](tabs/table3.csv) gives intervals of 0.77 to 7.98 and 0.71 to 7.72 points.
 
+**A majority gave equal intelligence ratings even in private.** Among non-Hispanic White respondents, 52.7% rated the groups equally, 44.0% rated White people higher and 3.4% rated Black people higher. Of those who gave unequal ratings, 92.9% rated White people higher.
+
+The average intelligence gap favoring White people was 0.70 rating steps orally and 0.86 privately. The difference of **0.154 steps is 0.0129 on the paper’s 0–1 scale**, about 0.13 of the oral gap’s standard deviation. [See the calculation](docs/net.md#how-large-is-the-intelligence-difference).
+
 [Net differences and individual switches](docs/net.md) show how often respondents rated Black people higher as well. Counting both directions gives −0.88 points for hard work and +2.58 for intelligence.
 
 Oral ratings predicted other survey answers more closely in [23 of 24 held-out comparisons](tabs/prediction.csv). Some gains were very small. Both interview mode and time changed together, so the survey cannot separate the effects of privacy, the election, and having answered once before. Neither interview provides a direct measure of honesty.

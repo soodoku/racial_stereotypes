@@ -12,6 +12,14 @@ Gaurav Sood pointed out that more people rated Black people higher in the privat
 
 For intelligence, the average gap tilts toward White people in private even though the net count is imprecise. For work, the small net count hides large movements in both directions.
 
+## How large is the intelligence difference?
+
+In private, 52.7% gave equal ratings, down from 58.5% orally. Among the 47.3% who gave different ratings in private, 92.9% rated White people higher. A tie records the same response for both groups on this item. We cannot tell whether it reflects a belief in equality, rounding, reluctance to differentiate, or another reason.
+
+The [average gap](../tabs/gap_size.csv) was 0.704 steps orally and 0.858 privately. The **0.154-step change** amounts to 0.13 of the weighted standard deviation of oral gaps (1.180 steps). Most of the change came from a lower average rating of Black people in private (−0.132 steps). The average rating of White people rose 0.023 steps. Figures round independently.
+
+Each group rating spans six steps. Subtracting the two ratings gives a gap from −6 to +6. [Table 2](../tabs/table2.csv) adds six and divides by twelve, so equality sits at 0.5. The two means become 0.5586 and 0.5715. Their difference is **0.0129 on the 0–1 scale** (area-based 95% interval 0.0038 to 0.0220). This describes a shift in the average score. It says nothing by itself about how many respondents changed their answers.
+
 ## What the same people said about hard work
 
 Each cell is a weighted percent of all 991 pairs. Rows give the earlier private rating and columns the later oral rating.
