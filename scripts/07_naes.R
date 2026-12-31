@@ -32,6 +32,13 @@ w <- sample_data$wt[valid]
 for (i in 1:2) {
   pre <- sign(raw[valid, i + 2] - raw[valid, i])
   post <- sign(raw[valid, i + 6] - raw[valid, i + 4])
+  net <- 100 * (pre - post)
+  rows <- result[result$trait == c("work", "intelligence")[i], ]
+  variance <- sum(ifelse(rows$item == "equal", -1, 2) * rows$se^2)
+  stopifnot(
+    abs(weighted.mean(net, w) - (rows$difference[1] - rows$difference[3])) < 1e-8,
+    abs(sd(w * (net - weighted.mean(net, w))) / mean(w) / sqrt(length(w)) - sqrt(variance)) < 1e-8
+  )
   for (k in 1:-1) {
     change <- 100 * ((pre == k) - (post == k))
     delta <- sum(w * change) / sum(w)

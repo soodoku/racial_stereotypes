@@ -1,0 +1,61 @@
+source("R/data.R")
+source("R/analysis.R")
+x <- panel()
+reference <- read.csv("tabs/table3.csv")
+online <- read.csv("tabs/table7.csv")
+traits <- c("work", "intelligence")
+
+estimate_net <- function(trait_name) {
+  gap <- ratings(x, trait_name)$gap
+  score <- 100 * sign(gap)
+  frame <- attr(x, "frame")
+  summarize <- function(values, measure) {
+    change <- values[, 1] - values[, 2]
+    frame$change <- change[match(frame$id, x$v080001)]
+    des <- design(frame, TRUE)
+    fit <- survey::svymean(~change, des, na.rm = TRUE)
+    data.frame(
+      trait = trait_name, measure, difference = as.numeric(coef(fit)),
+      se = as.numeric(survey::SE(fit)), df = survey::degf(des)
+    )
+  }
+  net <- summarize(score, "anes_net")
+  magnitude <- summarize(gap, "anes_mean_gap")
+  unequal <- summarize(abs(score), "anes_unequal")
+  check <- function(d) d$difference[d$item == "higher"] - d$difference[d$item == "lower"]
+  stopifnot(abs(net$difference - check(subset(reference, trait == trait_name))) < 1e-7)
+  a <- subset(online, trait == trait_name)
+  stopifnot(setequal(a$item, c("higher", "equal", "lower")), length(unique(a$n)) == 1, nrow(a) == 3)
+  # The three changes sum to zero. Var(H-L) = 2 Var(H) + 2 Var(L) - Var(equal).
+  v <- sum(ifelse(a$item == "equal", -1, 2) * a$se^2)
+  naes <- data.frame(trait = trait_name, measure = "naes_net", difference = check(a), se = sqrt(v), df = a$n[1] - 1)
+  total <- net$se^2 + v
+  residual <- data.frame(
+    trait = trait_name, measure = "anes_minus_naes_net", difference = net$difference - naes$difference,
+    se = sqrt(total), df = total^2 / (net$se^4 / net$df + v^2 / naes$df)
+  )
+  rbind(net, magnitude, unequal, naes, residual)
+}
+results <- bind(lapply(traits, estimate_net))
+margin <- qt(.975, results$df) * results$se
+results$lower <- results$difference - margin
+results$upper <- results$difference + margin
+write.csv(results, "tabs/net.csv", row.names = FALSE)
+print(results)
+
+transitions <- bind(lapply(traits, function(key) {
+  g <- sign(ratings(x, key)$gap)
+  ok <- complete.cases(g)
+  wt <- x$v080102a[ok]
+  labels <- c("Black higher", "Equal", "White higher")
+  cells <- expand.grid(acasi = labels, oral = labels, stringsAsFactors = FALSE)
+  cells$trait <- key
+  cells$n <- cells$percent <- 0
+  for (i in seq_len(nrow(cells))) {
+    hit <- labels[g[ok, 1] + 2] == cells$acasi[i] & labels[g[ok, 2] + 2] == cells$oral[i]
+    cells$n[i] <- sum(hit)
+    cells$percent[i] <- 100 * weighted.mean(hit, wt)
+  }
+  cells
+}))
+write.csv(transitions, "tabs/transitions.csv", row.names = FALSE)
