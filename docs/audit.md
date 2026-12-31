@@ -9,7 +9,7 @@ The [article](https://journals.sagepub.com/doi/full/10.1177/0049124119875959) re
 | Did the shares decline over time? | [Table 1](../tabs/table1.csv), four separate ANES samples of non-Hispanic White respondents | Weighted prevalence, conditional on answering both group questions. Both series rose in 2000 before falling again. |
 | Were responses different? | [Means](../tabs/table2.csv), [shares](../tabs/table3.csv) and [direction of movement](../tabs/table4.csv) for people answering in both 2008 interviews | A within-person change across two dates and two interview modes. |
 | Which reports predict other answers? | [Tables 5–6](../tabs/tables5_6.csv), two traits and 12 outcomes | Separate weighted slopes on the same people, plus a new [prediction comparison](../tabs/prediction.csv). Neither comparison measures truthfulness directly. |
-| Could attitudes have changed? | Table 7, a separate panel interviewed online both times | A same-mode time comparison in another population on a different scale. The respondent data remain unavailable for this audit. |
+| Could attitudes have changed? | [Table 7](../tabs/table7.csv), 12,871 people interviewed online both times | A same-mode time comparison in another population on a different scale. The share rating White people higher declined on both traits. |
 | Does the interview interval matter? | [Tables A1–A2](../tabs/tablesA1_A2.csv) and [A3](../tabs/tableA3.csv) | Linear association of elapsed days with the square root of absolute change. A weak association cannot exclude recall that remains constant over the interval. |
 
 The study randomized trait order. Every ANES respondent answered privately before the election and orally afterward. To identify a privacy effect, we would need to compare interview modes at the same time under otherwise comparable conditions. Treating the Annenberg change as the ANES time effect requires an additional assumption that changes would have been equal across surveys. A 101-point scale also gives respondents many more ways to avoid a tie than the seven-point ANES scale.
@@ -45,7 +45,22 @@ Holm's procedure accounts for the chance of finding at least one apparent differ
 - **Table 5.** The vote-intention regressions keep everyone with a nonmissing V085044 after exclusions. Three usable cases said they did not vote for president. Applying the presidential-voter restriction used for Appendix A1 reduces both samples from 720 to 717. The [restricted](../tabs/presidential_voters.csv) hard-work slopes are −4.41 and −3.11 versus −4.38 and −3.12. The election was in 2008. The journal's vote-choice paragraph says 2016.
 - **Workbook.** The independent formula reproduces 21 of 22 spreadsheet p-values within 0.00001. Rows 109–110 use −3.136 and −3.876 for post-election vote and intelligence, giving .584. The data give −2.789 and −3.595, consistent with Table 5, giving .516 under the same formula. Thermometer entries use the opposite sign in the workbook, which leaves the two-sided tests unchanged. The other two comparisons appear in the Stata file.
 - **Appendix.** Table A2 labels 53.84 days and SD 19.96 as weighted. They match the unweighted calculation. The weighted figures are 54.78 and 19.98. The four timing slopes, standard errors and sample sizes reproduce at printed precision. The output reports unweighted shape statistics alongside weighted means and standard deviations.
-- **Table 7.** The OSF script uses separate available cases for each margin. Its three weighted chi-square calls test association across waves. People can give highly consistent answers while the overall share stays exactly the same. A test of change instead uses the difference between each person's two indicators. The [R implementation](../R/naes.R) reports both sets of margins and the paired test on respondents with all eight answers. The published 12,871 cases and six significance marks remain unverified.
+- **Table 7.** The OSF script uses separate available cases for each margin. Its three weighted chi-square calls test association across waves. People can give highly consistent answers while the overall share stays exactly the same. A test of change instead uses the difference between each person's two indicators. The [R implementation](../R/naes.R) reports both sets of margins and the paired test on respondents with all eight answers. All 28,985 respondent IDs match the weights file one to one. Of 13,115 people classified as White by SE01 in both waves, 244 lack all eight ratings. The remaining 12,871 have every rating, so available-case and paired margins coincide. All 12 percentages reproduce. The online codebook defines zero as the most favorable rating and 999 as skipped. SE01 identifies the reference group for these questions and can differ from the general demographic classification.
+
+### Table 7 paired changes
+
+These are pre-election minus post-election percentage points using WT_45. Positive values mean the share fell after the election. We treat people as independent and responses within person as paired. The standard errors use the variation across people in their weighted changes. The [script](../scripts/07_naes.R) independently checks the survey estimates against direct calculations from the eight numeric items.
+
+| Trait | Group rated higher | Before | After | Change | 95% interval | Paired p |
+|---|---|---:|---:|---:|---:|---:|
+| Hardworking | White | 50.61 | 47.17 | 3.44 | 1.82 to 5.05 | .000030 |
+| Hardworking | Equal | 29.30 | 30.92 | −1.62 | −3.18 to −0.06 | .041 |
+| Hardworking | Black | 20.09 | 21.91 | −1.81 | −3.29 to −0.34 | .016 |
+| Intelligent | White | 46.88 | 45.05 | 1.83 | 0.19 to 3.46 | .028 |
+| Intelligent | Equal | 31.92 | 32.41 | −0.49 | −2.11 to 1.13 | .557 |
+| Intelligent | Black | 21.20 | 22.55 | −1.34 | −2.88 to 0.19 | .087 |
+
+The journal marks all six changes at p < .001. Only the first meets that threshold in the paired analysis. Both changes discussed in the article for rating White people higher remain below .05 individually. The evidence for a time trend in intelligence ratings is weaker than reported. The third and sixth changes differ by 0.01 point from subtraction of rounded percentages. The archive does not document all six original tests, so we cannot trace every significance mark to a specific command.
 
 ## Sample and measurement checks
 

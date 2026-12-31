@@ -12,12 +12,17 @@ The [ANES Data Center](https://electionstudies.org/data-center/) documents the t
 
 ## National Annenberg Election Survey
 
-Obtain the 2008 **online** panel through [Annenberg data access](https://www.annenbergpublicpolicycenter.org/data-access/). Keep these files local.
+Obtain the 2008 **online** panel through [Annenberg data access](https://www.annenbergpublicpolicycenter.org/data-access/). Keep the files local. The replication uses the compact Stata release with these SHA-256 checksums.
+
+- `data/raw/naes08_online_all_waves_data_compact.dta` — `9b45da438cb90b9e799e28df6debf20248e2889dd4f6cdbdccb1fcf1fa57b389`
+- `data/raw/naes08_online_weights.dta` — `ce9a2bb5616702dc08a7fa5649565ea36b85189111473d87a83aa1732e16ad4f`
+
+The alternative SPSS inputs from the original script are listed below. The SPSS route has only been tested with synthetic records.
 
 - `data/raw/naes08-online-all-waves-data-full.sav`
 - `data/raw/naes08-online-weights.sav`
 
-Run `make naes`. The script selects only the required columns, checks the respondent key in each file, matches weights by RKEY, and compares available-case percentages with complete pairs. Check the labels, 13,115 initial cases, and the claimed 12,871 complete cases against the actual release before interpreting results. The telephone sample has different questions and respondents.
+Run `make naes`. The script selects only the required columns, checks the respondent key in each file, matches weights by RKEY, and compares available-case percentages with complete pairs. It checks all 12 published percentages, 13,115 eligible cases and 12,871 complete cases, and verifies the paired standard errors independently from numeric codes. The telephone sample has different questions and respondents.
 
 ## Outputs
 

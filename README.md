@@ -26,7 +26,7 @@ In the 2008 American National Election Studies (ANES), non-Hispanic White respon
 
 Oral ratings predicted other survey answers more closely in [23 of 24 held-out comparisons](tabs/prediction.csv). Some gains were very small. Both interview mode and time changed together, so the survey cannot separate the effects of privacy, the election, and having answered once before. Neither interview provides a direct measure of honesty.
 
-The R workflow rebuilds Tables 1–6 and A1–A3 from survey records. The [audit](docs/audit.md) documents discrepancies and additional checks. **Table 7 awaits the 2008 Annenberg online panel and weights.** Its code has been tested with synthetic examples only.
+The R workflow rebuilds Tables 1–7 and A1–A3 from survey records. The [audit](docs/audit.md) documents discrepancies and additional checks. **[Table 7](tabs/table7.csv) reproduces all 12 percentages and the 12,871 complete cases.** Testing changes within respondents gives p < .001 for one of six comparisons. The article marks all six at that level.
 
 ## Reproduce
 

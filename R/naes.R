@@ -1,7 +1,7 @@
 naes_sample <- function(x, weights) {
   stopifnot(!anyNA(x$RKEY), !anyNA(weights$RKEY), !anyDuplicated(x$RKEY), !anyDuplicated(weights$RKEY))
   white <- function(z) {
-    trimws(as.character(haven::as_factor(z))) %in% c("Respondent is white male", "Respondent is white female")
+    tolower(trimws(as.character(haven::as_factor(z)))) %in% c("respondent is white male", "respondent is white female")
   }
   x <- x[white(x$SE01_4) & white(x$SE01_5), ]
   idx <- match(x$RKEY, weights$RKEY)
@@ -12,10 +12,10 @@ naes_sample <- function(x, weights) {
 }
 
 naes_score <- function(z) {
-  label <- trimws(as.character(haven::as_factor(z)))
-  label[label %in% c("Extremely hardworking", "Extremely intelligent")] <- "0"
-  label[label %in% c("Extremely lazy", "Extremely unintelligent")] <- "100"
-  label[label %in% c("Skipped", "(Other)")] <- NA
+  label <- tolower(trimws(as.character(haven::as_factor(z))))
+  label[label %in% c("extremely hardworking", "extremely intelligent")] <- "0"
+  label[label %in% c("extremely lazy", "extremely unintelligent")] <- "100"
+  label[label %in% c("skipped", "(other)")] <- NA
   if (!all(is.na(label) | label %in% as.character(0:100))) stop("Unexpected NAES rating")
   as.numeric(label)
 }
