@@ -123,11 +123,12 @@ supplement <- function(x, y) {
   list(stats = stats, timing = estimates)
 }
 
-area_shares <- function(x, trait) {
+area_shares <- function(x, trait, item = "higher") {
   g <- ratings(x, trait)$gap
   frame <- attr(x, "frame")
   d <- base_data(x)
-  d$change <- 100 * ((g[, 1] > 0) - (g[, 2] > 0))
+  category <- switch(item, higher = 1, equal = 0, lower = -1, stop("Unknown comparison"))
+  d$change <- 100 * ((sign(g[, 1]) == category) - (sign(g[, 2]) == category))
   frame$change <- d$change[match(frame$id, d$id)]
   fit <- survey::svymean(~change, design(frame, TRUE), na.rm = TRUE)
   se <- as.numeric(survey::SE(fit))
