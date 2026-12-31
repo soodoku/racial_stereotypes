@@ -79,3 +79,40 @@ sizes <- bind(lapply(traits, function(key) {
   )
 }))
 write.csv(sizes, "tabs/gap_size.csv", row.names = FALSE)
+
+# Keep the direction of each gap so opposing rankings cannot hide large distances.
+distances <- bind(lapply(traits, function(key) {
+  gap <- ratings(x, key)$gap
+  ok <- complete.cases(gap)
+  wt <- x$v080102a[ok]
+  bind(lapply(1:2, function(i) {
+    v <- gap[ok, i]
+    stopifnot(all(v %in% -6:6))
+    bins <- -6:6
+    data.frame(
+      trait = key, interview = c("private", "oral")[i], steps = bins,
+      n = vapply(bins, function(k) sum(v == k), integer(1)),
+      percent = vapply(bins, function(k) 100 * weighted.mean(v == k, wt), numeric(1))
+    )
+  }))
+}))
+write.csv(distances, "tabs/gap_distribution.csv", row.names = FALSE)
+
+# Repeated ties address whether equality appears only when speaking to an interviewer.
+equality <- bind(lapply(traits, function(key) {
+  g <- ratings(x, key)$gap
+  ok <- complete.cases(g)
+  d <- attr(x, "frame")
+  idx <- match(d$id, x$v080001[ok])
+  d$private <- 100 * (g[ok, 1][idx] == 0)
+  d$oral <- 100 * (g[ok, 2][idx] == 0)
+  d$both <- 100 * (d$private == 100 & d$oral == 100)
+  d$within_one <- 100 * (abs(g[ok, 1][idx]) <= 1)
+  d$large_change <- 100 * ((abs(g[ok, 1][idx]) >= 3) - (abs(g[ok, 2][idx]) >= 3))
+  des <- design(d, TRUE)
+  fit <- survey::svymean(~private + oral + both + within_one + large_change, des, na.rm = TRUE)
+  margin <- qt(.975, survey::degf(des)) * as.numeric(survey::SE(fit))
+  avg <- as.numeric(coef(fit))
+  data.frame(trait = key, measure = names(coef(fit)), percent = avg, lower = avg - margin, upper = avg + margin)
+}))
+write.csv(equality, "tabs/equality.csv", row.names = FALSE)

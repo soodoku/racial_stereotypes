@@ -7,9 +7,19 @@ Tobias H. Stark, Floor M. van Maaren, Jon A. Krosnick, and Gaurav Sood
 
 [Article](https://doi.org/10.1177/0049124119875959) · [Original materials](https://osf.io/jdv7r/) · [Replication note](ms/main.pdf) · [Statistical audit](docs/audit.md) · [Data](data/README.md)
 
-## Do private interviews elicit more negative racial stereotypes?
+## How far apart did respondents rate Black and White people?
 
 In the 2008 American National Election Studies (ANES), non-Hispanic White respondents rated Black and White people on hard work and intelligence. They answered privately using audio computer-assisted self-interviewing (ACASI) before the election and spoke to an interviewer afterward.
+
+**Even in private, 52.7% gave identical intelligence ratings.** The [95% interval](tabs/equality.csv) runs from 49.2% to 56.1%. Another 21.7% put the groups one step apart on a seven-point scale. Counting both directions, 74.3% rated the groups within one step on intelligence and 69.1% did so on hard work.
+
+**42.7% gave equal intelligence ratings in both interviews.** Of those who rated the groups equally aloud, 73% had already done so privately. [How this bears on Sniderman and Carmines’s argument](docs/net.md#what-do-equal-ratings-tell-us).
+
+When respondents drew a distinction, it usually favored their own group. Among those who gave unequal intelligence ratings in private, 92.9% rated White people higher. The gaps could be substantial, too. About one in seven respondents put the groups at least three steps apart on intelligence. [See the full distribution](docs/net.md#how-far-apart-were-the-ratings).
+
+## Can researchers use oral interviews?
+
+For predicting other answers, oral ratings performed well in this study. For estimating how often people report large gaps, the choice matters. On intelligence, 14.6% put the groups three or more steps apart in private and 7.5% did so aloud. Both interviews took place in person. What changed was how respondents answered and when.
 
 **Respondents gave equal ratings less often in the private interview.** More people rated White people higher, and more rated Black people higher. For hard work, the share giving equal ratings fell by 9.62 percentage points across the comparison. The two directions account for 4.37 and 5.25 points of that difference.
 
@@ -23,8 +33,6 @@ In the 2008 American National Election Studies (ANES), non-Hispanic White respon
 | Intelligent, 994 pairs | 43.96% | 39.74% | +4.21 points | 0.31 to 8.12 |
 
 ¹ [Sampling-area sensitivity analysis](tabs/area_shares.csv). The [original weight-only calculation](tabs/table3.csv) gives intervals of 0.77 to 7.98 and 0.71 to 7.72 points.
-
-**A majority gave equal intelligence ratings even in private.** Among non-Hispanic White respondents, 52.7% rated the groups equally, 44.0% rated White people higher and 3.4% rated Black people higher. Of those who gave unequal ratings, 92.9% rated White people higher.
 
 The average intelligence gap favoring White people was 0.70 rating steps orally and 0.86 privately. The difference of **0.154 steps is 0.0129 on the paper’s 0–1 scale**, about 0.13 of the oral gap’s standard deviation. [See the calculation](docs/net.md#how-large-is-the-intelligence-difference).
 
